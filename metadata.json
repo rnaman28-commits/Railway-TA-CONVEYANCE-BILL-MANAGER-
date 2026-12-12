@@ -1,0 +1,6 @@
+{
+  "name": "Railway TA",
+  "description": "Indian Railways Travelling Allowance (GA 31), Conveyance Bill, Depot Rate Manager, and Duty Diary calculator with Google cloud sync and official PDF printing.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,182 @@
+{
+  "entities": {
+    "EmployeeProfile": {
+      "title": "EmployeeProfile",
+      "description": "Indian Railways employee profile, 7th CPC pay level, headquarters, and active depot preference.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the owner." },
+        "name": { "type": "string", "description": "Employee full name in English." },
+        "nameHindi": { "type": "string", "description": "Employee full name in Hindi." },
+        "desig": { "type": "string", "description": "Official railway designation." },
+        "empid": { "type": "string", "description": "PF or HRMS employee number." },
+        "payLevel": {
+          "type": "string",
+          "enum": ["L1-5", "L6-8", "L9-11", "L12-13", "L14+", "CUSTOM"],
+          "description": "7th CPC pay level tier."
+        },
+        "dailyRate": { "type": "number", "description": "Daily 100% TA rate in INR." },
+        "basicPay": { "type": "string", "description": "Basic pay amount." },
+        "payScale": { "type": "string", "description": "Pay scale / grade pay label." },
+        "branch": { "type": "string", "description": "Railway branch (e.g. TRD)." },
+        "hq": { "type": "string", "description": "Headquarters station/office." },
+        "division": { "type": "string", "description": "Railway division/district." },
+        "activeDepotId": { "type": "string", "description": "Currently selected depot rate list ID." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on last update." }
+      },
+      "required": [
+        "userId", "name", "nameHindi", "desig", "empid", "payLevel",
+        "dailyRate", "basicPay", "payScale", "branch", "hq", "division",
+        "activeDepotId", "createdAt", "updatedAt"
+      ]
+    },
+    "TaEntry": {
+      "title": "TaEntry",
+      "description": "Travelling Allowance (GA 31) outward and return journey record.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "month": { "type": "string", "description": "Billing month in YYYY-MM format." },
+        "date": { "type": "string", "description": "Journey date in YYYY-MM-DD format." },
+        "km": { "type": "string", "description": "Distance in kilometers." },
+        "slab": { "type": "number", "description": "TA slab multiplier (0.0, 0.3, 0.7, or 1.0)." },
+        "percent": { "type": "integer", "description": "TA slab percentage (0, 30, 70, or 100)." },
+        "purpose": { "type": "string", "description": "Object of journey." },
+        "amount": { "type": "number", "description": "Calculated TA amount in INR." },
+        "outTrain": { "type": "string", "description": "Outward train or vehicle number." },
+        "outDep": { "type": "string", "description": "Outward departure time." },
+        "outArr": { "type": "string", "description": "Outward arrival time." },
+        "outFrom": { "type": "string", "description": "Outward origin station." },
+        "outTo": { "type": "string", "description": "Outward destination station." },
+        "retTrain": { "type": "string", "description": "Return train or vehicle number." },
+        "retDep": { "type": "string", "description": "Return departure time." },
+        "retArr": { "type": "string", "description": "Return arrival time." },
+        "retFrom": { "type": "string", "description": "Return origin station." },
+        "retTo": { "type": "string", "description": "Return destination station." },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId", "month", "date", "km", "slab", "percent", "purpose", "amount",
+        "outTrain", "outDep", "outArr", "outFrom", "outTo",
+        "retTrain", "retDep", "retArr", "retFrom", "retTo",
+        "createdAt", "updatedAt"
+      ]
+    },
+    "BreakdownEntry": {
+      "title": "BreakdownEntry",
+      "description": "100% TA breakdown duty entry placed beneath same-date TA journeys in GA 31.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "month": { "type": "string" },
+        "date": { "type": "string" },
+        "time": { "type": "string" },
+        "vehicle": { "type": "string" },
+        "place": { "type": "string" },
+        "purpose": { "type": "string" },
+        "amount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId", "month", "date", "time", "vehicle", "place", "purpose", "amount",
+        "createdAt", "updatedAt"
+      ]
+    },
+    "ConveyanceEntry": {
+      "title": "ConveyanceEntry",
+      "description": "Conveyance bill trip with optional automatic return row.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "month": { "type": "string" },
+        "date": { "type": "string" },
+        "fromStn": { "type": "string" },
+        "toStn": { "type": "string" },
+        "mode": { "type": "string" },
+        "km": { "type": "string" },
+        "amount": { "type": "number" },
+        "purpose": { "type": "string" },
+        "includeReturn": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId", "month", "date", "fromStn", "toStn", "mode", "km", "amount",
+        "purpose", "includeReturn", "createdAt", "updatedAt"
+      ]
+    },
+    "DepotRateList": {
+      "title": "DepotRateList",
+      "description": "Custom depot/station conveyance fare list containing bounded route entries.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "baseFrom": { "type": "string" },
+        "routes": { "type": "array", "description": "Bounded list of route maps (max 150)." },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "baseFrom", "routes", "createdAt", "updatedAt"]
+    },
+    "DiaryEntry": {
+      "title": "DiaryEntry",
+      "description": "Daily railway duty diary note with shift tag and section location.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "date": { "type": "string" },
+        "tag": { "type": "string", "enum": ["GENERAL", "BREAKDOWN", "NIGHT", "LEAVE", "OTHER"] },
+        "location": { "type": "string" },
+        "note": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "date", "tag", "location", "note", "createdAt", "updatedAt"]
+    },
+    "ActivityLog": {
+      "title": "ActivityLog",
+      "description": "Recent user action audit entry.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "text": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "text", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/EmployeeProfile" },
+      "description": "Owner-isolated railway employee profile and preferences."
+    },
+    "/users/{userId}/taEntries/{entryId}": {
+      "schema": { "$ref": "#/entities/TaEntry" },
+      "description": "User's monthly Travelling Allowance journey entries."
+    },
+    "/users/{userId}/breakdownEntries/{entryId}": {
+      "schema": { "$ref": "#/entities/BreakdownEntry" },
+      "description": "User's monthly breakdown duty entries."
+    },
+    "/users/{userId}/conveyanceEntries/{entryId}": {
+      "schema": { "$ref": "#/entities/ConveyanceEntry" },
+      "description": "User's monthly conveyance bill entries."
+    },
+    "/users/{userId}/depotLists/{depotId}": {
+      "schema": { "$ref": "#/entities/DepotRateList" },
+      "description": "User's custom depot station fare charts."
+    },
+    "/users/{userId}/diaryEntries/{entryId}": {
+      "schema": { "$ref": "#/entities/DiaryEntry" },
+      "description": "User's daily railway duty diary notes."
+    },
+    "/users/{userId}/activityLogs/{logId}": {
+      "schema": { "$ref": "#/entities/ActivityLog" },
+      "description": "User's recent activity history log."
+    }
+  }
+}
